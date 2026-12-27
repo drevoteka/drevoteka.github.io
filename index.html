@@ -25,7 +25,7 @@ a{color:var(--teal2)}
 .nav nav a{color:#fff;text-decoration:none;font-size:14.5px;padding:6px 12px;border-radius:5px;background:var(--teal)}
 .nav nav a:hover{background:var(--teal2)}
 .nav nav a.plain{background:none;opacity:.85}.nav nav a.plain:hover{background:#ffffff1f;opacity:1}
-.hero{background:var(--bar);color:#fff;padding:70px 0 0;position:relative;overflow:hidden}
+.hero{background:var(--bar);color:#fff;padding:70px 0 70px;position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
 .pill{display:inline-block;background:#52796f66;border:1px solid #7fc4b47a;color:#cfe9e2;padding:5px 14px;border-radius:999px;font-size:14px;margin-bottom:18px}
 .hero h1{font-size:clamp(38px,6vw,60px);line-height:1.05;margin:0 0 16px;letter-spacing:-.5px}
@@ -36,9 +36,9 @@ a{color:var(--teal2)}
 .btn.main:hover{background:#628d82;transform:translateY(-1px)}
 .btn.alt{border-color:#7fc4b4;color:#cfe9e2;margin-left:8px}
 .btn.alt:hover{background:#ffffff14}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 54px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
 .badge{background:#ffffff14;padding:5px 12px;border-radius:6px;font-size:14px;color:#dbe7e3}
-.shot{background:var(--bg);border-radius:12px 12px 0 0;box-shadow:0 -4px 40px #0006;overflow:hidden;align-self:end;margin-top:20px}
+.shot{background:var(--bg);border-radius:12px;border:1px solid #7fc4b455;box-shadow:0 24px 60px #0007;overflow:hidden;transform:rotate(1.2deg)}
 .shot .tb{display:flex;gap:6px;padding:7px 8px;background:var(--bar);border-bottom:1px solid #00000040}
 .shot .tb b{background:var(--teal);color:#fff;font-weight:400;font-size:12px;padding:4px 9px;border-radius:5px}
 .shot .tb i{margin-left:auto;background:#fff;border-radius:5px;width:90px;height:22px}
@@ -79,7 +79,7 @@ details p{color:var(--muted);margin:10px 0 2px}
 .btn.disabled{background:#ffffff12;border:2px dashed #7fc4b4;color:#cfe9e2;cursor:default}
 .soon{font-size:14px;margin-top:12px;color:#9fb0b8}
 footer{padding:40px 0 54px;text-align:center;color:var(--muted);font-size:14px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:46px}.badges{margin-bottom:30px}.cloud{grid-template-columns:1fr;padding:32px 22px}.nav nav a.plain{display:none}.btn.alt{margin:12px 0 0}section{padding:50px 0}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero{padding:46px 0 50px}.shot{transform:none}.cloud{grid-template-columns:1fr;padding:32px 22px}.nav nav a.plain{display:none}.btn.alt{margin:12px 0 0}section{padding:50px 0}}
 </style>
 </head>
 <body>
@@ -104,11 +104,11 @@ footer{padding:40px 0 54px;text-align:center;color:var(--muted);font-size:14px}
   </div>
   <div class="shot">
     <div class="tb"><b>🗎 Файл ▾</b><b>＋ Человек</b><b>↶</b><b>↷</b><i></i></div>
-    <svg viewBox="0 0 480 300" style="background:#f4f1ea">
-      <g stroke="#52796f" stroke-width="2.5" fill="none"><path d="M240 62V84M240 84H130M240 84H350M130 84V108M350 84V108M130 160V184M350 160V184M130 184H80M130 184H180M350 184H300M350 184H400M80 184V208M180 184V208M300 184V208M400 184V208"/></g>
-      <g stroke="#2f3e46" stroke-width="2"><rect x="185" y="22" width="110" height="40" rx="8" fill="#fff"/><rect x="75" y="108" width="110" height="52" rx="8" fill="#fff"/><rect x="295" y="108" width="110" height="52" rx="8" fill="#fff"/><rect x="25" y="208" width="110" height="44" rx="8" fill="#fff"/><rect x="125" y="208" width="110" height="44" rx="8" fill="#fff"/><rect x="245" y="208" width="110" height="44" rx="8" fill="#fff"/><rect x="345" y="208" width="110" height="44" rx="8" fill="#fff"/></g>
+    <svg viewBox="0 0 480 272" style="background:#f4f1ea">
+      <g stroke="#52796f" stroke-width="2.5" fill="none"><path d="M240 62V84M240 84H130M240 84H350M130 84V108M350 84V108M130 160V184M350 160V184M130 184H80M130 184H185M350 184H295M350 184H400M80 184V208M185 184V208M295 184V208M400 184V208"/></g>
+      <g stroke="#2f3e46" stroke-width="2"><rect x="185" y="22" width="110" height="40" rx="8" fill="#fff"/><rect x="75" y="108" width="110" height="52" rx="8" fill="#fff"/><rect x="295" y="108" width="110" height="52" rx="8" fill="#fff"/><rect x="30" y="208" width="100" height="44" rx="8" fill="#fff"/><rect x="135" y="208" width="100" height="44" rx="8" fill="#fff"/><rect x="245" y="208" width="100" height="44" rx="8" fill="#fff"/><rect x="350" y="208" width="100" height="44" rx="8" fill="#fff"/></g>
       <g fill="#52796f"><rect x="195" y="34" width="60" height="7" rx="3"/><rect x="85" y="122" width="62" height="7" rx="3"/><rect x="305" y="122" width="62" height="7" rx="3"/></g>
-      <g fill="#b9c7c1"><rect x="195" y="47" width="40" height="6" rx="3"/><rect x="85" y="136" width="44" height="6" rx="3"/><rect x="305" y="136" width="44" height="6" rx="3"/><rect x="35" y="224" width="50" height="6" rx="3"/><rect x="135" y="224" width="50" height="6" rx="3"/><rect x="255" y="224" width="50" height="6" rx="3"/><rect x="355" y="224" width="50" height="6" rx="3"/></g>
+      <g fill="#b9c7c1"><rect x="195" y="47" width="40" height="6" rx="3"/><rect x="85" y="136" width="44" height="6" rx="3"/><rect x="305" y="136" width="44" height="6" rx="3"/><rect x="40" y="224" width="50" height="6" rx="3"/><rect x="145" y="224" width="50" height="6" rx="3"/><rect x="255" y="224" width="50" height="6" rx="3"/><rect x="360" y="224" width="50" height="6" rx="3"/></g>
     </svg>
   </div>
 </div></div>
