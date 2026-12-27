@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Древотека — семейное древо</title>
+<meta name="description" content="Древотека — бесплатная программа для семейного древа. Работает в браузере, данные хранятся только у вас.">
+<meta property="og:title" content="Древотека — семейное древо">
+<meta property="og:description" content="Бесплатная программа для семейного древа. Работает в браузере, данные остаются у вас.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#f6f2e9;--card:#fffdf8;--ink:#2b2a24;--muted:#6b6a5e;--green:#2f6b4a;--green2:#1f4d35;--gold:#c8923a;--line:#e5dfcf;--r:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--green)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(246,242,233,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:20px;color:var(--green2);text-decoration:none;display:flex;gap:8px;align-items:center}
+.nav nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-size:15px}
+.nav nav a:hover{color:var(--green)}
+.hero{padding:72px 0 56px;text-align:center;background:radial-gradient(900px 400px at 50% -10%,#e3efe4,transparent)}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 16px;color:var(--green2)}
+.hero p.lead{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:660px;margin:0 auto 30px}
+.btn{display:inline-block;padding:15px 30px;border-radius:999px;font-weight:700;text-decoration:none;font-size:18px;transition:.15s}
+.btn.main{background:var(--green);color:#fff;box-shadow:0 8px 22px rgba(47,107,74,.28)}
+.btn.main:hover{background:var(--green2);transform:translateY(-1px)}
+.btn.alt{border:2px solid var(--green);color:var(--green);margin-left:10px}
+.btn.alt:hover{background:#e8f1ea}
+.badges{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.badge{background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:14px;color:var(--muted)}
+.tree{margin:40px auto 0;max-width:520px}
+section{padding:56px 0}
+h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;color:var(--green2);text-align:center}
+.sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.card .ic{font-size:30px}
+.card h3{margin:8px 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.steps{counter-reset:s;display:grid;gap:14px;max-width:760px;margin:0 auto}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px 18px 70px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:16px;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step b{display:block;margin-bottom:2px}
+.step span{color:var(--muted);font-size:16px}
+.warn{max-width:760px;margin:24px auto 0;background:#fff6e0;border:1px solid #efd9a2;border-radius:var(--r);padding:18px 22px}
+.warn b{color:#8a5a00}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;max-width:760px;margin:0 auto 10px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin:10px 0 2px}
+.support{background:linear-gradient(135deg,#2f6b4a,#1f4d35);color:#fff;border-radius:26px;padding:44px 28px;text-align:center}
+.support h2{color:#fff}
+.support p{max-width:620px;margin:0 auto 22px;color:#e1efe5}
+.btn.gold{background:var(--gold);color:#2b1d00}
+.btn.disabled{opacity:.75;cursor:default;background:#e9d9b8;color:#5a4620}
+.soon{font-size:14px;margin-top:12px;color:#c9dfd0}
+footer{padding:40px 0 50px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){.nav nav{display:none}.btn.alt{margin:12px 0 0}.hero{padding-top:48px}}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top">🌳 Древотека</a>
+  <nav><a href="#about">О программе</a><a href="#how">Как начать</a><a href="#safe">Данные</a><a href="#faq">Вопросы</a><a href="#support">Поддержать</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <h1>Древотека<br><span style="font-size:.5em;font-weight:600;color:var(--gold)">семейное древо</span></h1>
+  <p class="lead">Бесплатная программа, в которой удобно собирать историю семьи: людей, связи между ними и даты. Работает прямо в браузере, ничего устанавливать не нужно.</p>
+  <a class="btn main" href="https://denismaskil-collab.github.io/family-tree/">Открыть программу</a>
+  <a class="btn alt" href="#how">Как начать</a>
+  <div class="badges">
+    <span class="badge">🆓 Бесплатно</span>
+    <span class="badge">🔒 Данные хранятся у вас</span>
+    <span class="badge">🌐 Работает в браузере</span>
+    <span class="badge">🇷🇺 На русском</span>
+  </div>
+  <svg class="tree" viewBox="0 0 520 200" aria-hidden="true">
+    <g stroke="#2f6b4a" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M260 52V86M260 86H130M260 86H390M130 86V118M390 86V118M130 118H70M130 118H190M390 118H330M390 118H450M70 118V150M190 118V150M330 118V150M450 118V150"/>
+    </g>
+    <g fill="#fffdf8" stroke="#2f6b4a" stroke-width="3">
+      <rect x="215" y="14" width="90" height="38" rx="12"/>
+      <rect x="85" y="150" width="0" height="0"/>
+      <rect x="25" y="150" width="90" height="34" rx="11"/><rect x="145" y="150" width="90" height="34" rx="11"/>
+      <rect x="285" y="150" width="90" height="34" rx="11"/><rect x="405" y="150" width="90" height="34" rx="11"/>
+    </g>
+    <g fill="#c8923a"><circle cx="260" cy="33" r="7"/><circle cx="70" cy="167" r="6"/><circle cx="190" cy="167" r="6"/><circle cx="330" cy="167" r="6"/><circle cx="450" cy="167" r="6"/></g>
+  </svg>
+</div></div>
+
+<section id="about"><div class="wrap">
+  <h2>Что умеет программа</h2>
+  <p class="sub">Простой инструмент для тех, кто хочет сохранить историю рода и не отдавать её чужим сервисам.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">👪</div><h3>Семейное древо</h3><p>Добавляйте людей и связи между ними, стройте ветви рода по поколениям и смотрите всю картину целиком.</p></div>
+    <div class="card"><div class="ic">📝</div><h3>Карточки людей</h3><p>Имена, даты и важные сведения о каждом родственнике собраны в одном месте.</p></div>
+    <div class="card"><div class="ic">💾</div><h3>Копия в файл</h3><p>Сохраняйте всё древо в файл и открывайте его снова: так можно сделать резервную копию или перенести данные.</p></div>
+    <div class="card"><div class="ic">🔐</div><h3>Без аккаунта</h3><p>Не нужно регистрироваться и отдавать почту: открыли страницу и работаете.</p></div>
+  </div>
+</div></section>
+
+<section id="how" style="background:#efe9da"><div class="wrap">
+  <h2>Как начать</h2>
+  <p class="sub">Пять шагов, и ваше древо готово к работе.</p>
+  <div class="steps">
+    <div class="step"><b>Откройте программу</b><span>Нажмите кнопку «Открыть программу». Она работает на компьютере, планшете и телефоне.</span></div>
+    <div class="step"><b>Добавьте первого человека</b><span>Начните с себя или с самого старого известного вам предка.</span></div>
+    <div class="step"><b>Свяжите родственников</b><span>Добавляйте родителей, детей и супругов, и древо будет расти.</span></div>
+    <div class="step"><b>Заполните карточки</b><span>Вносите даты и сведения: сколько помните, столько и пишите.</span></div>
+    <div class="step"><b>Сохраните копию в файл</b><span>Делайте это регулярно: так ваши труды не пропадут.</span></div>
+  </div>
+  <div class="warn" id="safe"><b>Важно про данные.</b> Древо хранится в самом браузере на вашем устройстве, а не на сервере. Если очистить данные браузера или сменить устройство, оно может пропасть. Поэтому периодически сохраняйте копию в файл. Если адрес программы поменяется, откройте древо через сохранённый файл на новом адресе.</div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Для кого</h2>
+  <p class="sub">Для всех, кто собирает семейную историю: для себя, для детей и внуков, для общей памяти рода.</p>
+  <div class="grid">
+    <div class="card"><h3>Для семьи</h3><p>Соберите всё, что помнят старшие, пока это можно записать.</p></div>
+    <div class="card"><h3>Для исследователей</h3><p>Ведите поиск по предкам в удобной структуре, без лишних сервисов.</p></div>
+    <div class="card"><h3>Для приватности</h3><p>Ваши данные не уходят на чужие сервера.</p></div>
+  </div>
+</div></section>
+
+<section id="faq" style="background:#efe9da"><div class="wrap">
+  <h2>Частые вопросы</h2><p class="sub">&nbsp;</p>
+  <details><summary>Программа правда бесплатная?</summary><p>Да. Пользоваться ей можно бесплатно, а поддержка автора добровольная.</p></details>
+  <details><summary>Где хранятся мои данные?</summary><p>В браузере на вашем устройстве. Автор их не видит. Для надёжности сохраняйте копию в файл.</p></details>
+  <details><summary>Что если я сменю телефон или компьютер?</summary><p>Сохраните древо в файл на старом устройстве и откройте его на новом.</p></details>
+  <details><summary>Можно ли пользоваться на телефоне?</summary><p>Да, программа открывается в обычном браузере.</p></details>
+  <details><summary>Можно ли использовать программу в коммерческих целях?</summary><p>Исходный код распространяется по лицензии PolyForm Noncommercial 1.0.0, она разрешает некоммерческое использование.</p></details>
+</div></section>
+
+<section id="support"><div class="wrap">
+  <div class="support">
+    <h2>Поддержать проект</h2>
+    <p>Древотека делается одним человеком и остаётся бесплатной. Если она вам пригодилась, можно сказать спасибо добровольным донатом: он помогает развивать программу.</p>
+    <!-- БУСТИ: когда будет ссылка, замените блок ниже на:
+         <a class="btn gold" href="ССЫЛКА_НА_BOOSTY" target="_blank" rel="noopener">Поддержать на Boosty</a> -->
+    <span class="btn gold disabled" id="boosty-slot">Boosty — скоро</span>
+    <div class="soon">Ссылка появится здесь.</div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  © Древотека · Бесплатная программа для семейного древа<br>
+  <a href="https://github.com/denismaskil-collab/family-tree">Исходный код на GitHub</a>
+</div></footer>
+</body>
+</html>
